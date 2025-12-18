@@ -117,70 +117,6 @@ npm run dev
 3. Click "Create API Key"
 4. Copy the API key
 
-## Deployment Guide
-
-### Backend Deployment (Render)
-
-1. **Prepare Repository**
-   - Push your code to GitHub
-   - Ensure `package.json` has correct start script
-
-2. **Create Render Service**
-   - Go to [Render Dashboard](https://dashboard.render.com/)
-   - Click "New" → "Web Service"
-   - Connect your GitHub repository
-   - Select the repository and branch
-
-3. **Configure Service**
-   - **Name**: `ai-feedback-backend`
-   - **Environment**: `Node`
-   - **Build Command**: `npm install`
-   - **Start Command**: `npm start`
-   - **Root Directory**: `backend` (if applicable)
-
-4. **Add Environment Variables**
-   - `MONGO_URI`: Your MongoDB Atlas connection string
-   - `GEMINI_API_KEY`: Your Gemini API key
-   - `FRONTEND_URL`: Will be your Vercel URL (update after frontend deployment)
-   - `PORT`: Render sets this automatically
-
-5. **Deploy**
-   - Click "Create Web Service"
-   - Wait for deployment to complete
-   - Copy the service URL (e.g., `https://ai-feedback-backend.onrender.com`)
-
-### Frontend Deployment (Vercel)
-
-1. **Prepare Repository**
-   - Ensure code is pushed to GitHub
-   - Verify `package.json` and build scripts
-
-2. **Create Vercel Project**
-   - Go to [Vercel Dashboard](https://vercel.com/dashboard)
-   - Click "Add New" → "Project"
-   - Import your GitHub repository
-
-3. **Configure Project**
-   - **Framework Preset**: `Vite`
-   - **Root Directory**: `frontend` (if applicable)
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-   - **Install Command**: `npm install`
-
-4. **Add Environment Variables**
-   - `VITE_API_URL`: Your Render backend URL
-   - `VITE_ADMIN_PASSWORD`: Your admin password
-
-5. **Deploy**
-   - Click "Deploy"
-   - Wait for deployment to complete
-   - Copy the Vercel URL (e.g., `https://ai-feedback-app.vercel.app`)
-
-6. **Update Backend CORS**
-   - Go back to Render dashboard
-   - Update `FRONTEND_URL` environment variable with your Vercel URL
-   - Redeploy the backend service
-
 ## Features
 
 ### User Dashboard
@@ -202,37 +138,8 @@ npm run dev
   - Recommended actions
 - 🔄 Auto-refresh every 30 seconds
 
-## API Endpoints
 
-- `POST /api/reviews` - Submit a new review
-- `GET /api/reviews` - Get all reviews
-- `GET /api/reviews/analytics` - Get analytics data
-- `GET /health` - Health check
 
-## Security Notes
-
-⚠️ **Important**: The current admin authentication uses a simple password check. This is marked as MVP-only. For production, implement:
-- JWT token-based authentication
-- OAuth integration
-- Session management
-- Rate limiting
-- Input validation and sanitization
-
-## Troubleshooting
-
-### CORS Errors
-- Ensure `FRONTEND_URL` in backend `.env` matches your Vercel URL exactly
-- Check that CORS middleware is properly configured
-
-### Gemini API Errors
-- Verify API key is correct
-- Check API quota limits
-- Review error logs for specific error messages
-
-### MongoDB Connection Issues
-- Verify connection string format
-- Check IP whitelist in MongoDB Atlas
-- Ensure database user has proper permissions
 
 ## License
 
