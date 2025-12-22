@@ -15,7 +15,7 @@ A full-stack AI-powered feedback system where users can submit star ratings and 
 ## Project Structure
 
 ```
-fynd_assignment/
+project/
 ├── backend/
 │   ├── controllers/
 │   │   └── reviewController.js    # Review CRUD operations
